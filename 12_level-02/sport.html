@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Over</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 65%, transparent 0%, rgba(0,0,0,0.3) 75%),
+        linear-gradient(to bottom,
+        #071426 0%,
+        #102b4c 25%,
+        #152d40 45%,
+        #263e30 60%,
+        #102b08 100%);
+}
+
+.game-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(ellipse at 5% 40%, rgba(255,255,255,0.18), transparent 25%),
+        radial-gradient(ellipse at 95% 40%, rgba(255,255,255,0.15), transparent 25%),
+        linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.5) 65%);
+
+    pointer-events: none;
+}
+
+.stadium {
+    position: absolute;
+    width: 100%;
+    height: 65%;
+    top: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 45px,
+            rgba(255,255,255,0.08) 47px,
+            transparent 50px
+        ),
+        linear-gradient(to bottom, #07111e, #142d48 45%, #152b3b);
+}
+
+.ground {
+    position: absolute;
+    width: 130%;
+    height: 45%;
+    bottom: -15%;
+    left: -15%;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 0px,
+            rgba(255,255,255,0.025) 2px,
+            transparent 2px,
+            transparent 90px
+        ),
+        radial-gradient(ellipse, #1b500d, #092b08 75%);
+
+    border-top: 12px solid rgba(190,190,190,0.2);
+    border-radius: 50% 50% 0 0;
+}
+
+.pitch {
+    position: absolute;
+    width: 32%;
+    height: 30px;
+    left: 34%;
+    top: 62%;
+
+    background: linear-gradient(to bottom, #b4a58a, #766d5b);
+    opacity: 0.6;
+}
+
+.logo {
+    position: absolute;
+    top: 4.5%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: white;
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 23px;
+    z-index: 2;
+}
+
+.logo-icon {
+    font-size: 42px;
+}
+
+.scoreboard {
+    position: absolute;
+    top: 22.8%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 70.5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 7%;
+}
+
+.team {
+    width: 45%;
+    height: 342px;
+
+    border-radius: 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: white;
+    padding-top: 45px;
+}
+
+.india {
+    background: rgba(0, 99, 222, 0.78);
+}
+
+.pakistan {
+    background: rgba(40, 194, 0, 0.82);
+}
+
+.team-name {
+    font-size: 82px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 47px;
+}
+
+.balls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+
+.ball {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+    background: white;
+    color: black;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.runs {
+    font-size: 45px;
+    font-weight: 900;
+    margin-top: 28px;
+}
+
+.controls {
+    position: absolute;
+    bottom: 7.5%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.control-btn {
+    width: 94px;
+    height: 98px;
+
+    border-radius: 29px;
+    border: 4px solid white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 66px;
+    color: white;
+
+    box-shadow: 0 5px 0 rgba(0,0,0,0.3);
+}
+
+.bat-btn {
+    background: #ffb629;
+}
+
+.reset-btn {
+    background: #f02020;
+}
+
+@media (max-width: 768px) {
+
+    .game-container {
+        min-height: 550px;
+    }
+
+    .logo {
+        top: 5%;
+        font-size: 21px;
+    }
+
+    .logo-icon {
+        font-size: 34px;
+    }
+
+    .scoreboard {
+        width: 92%;
+        top: 25%;
+        gap: 4%;
+    }
+
+    .team {
+        width: 48%;
+        height: 250px;
+        padding-top: 35px;
+        border-radius: 15px;
+    }
+
+    .team-name {
+        font-size: 48px;
+        margin-bottom: 35px;
+    }
+
+    .balls {
+        gap: 4px;
+    }
+
+    .ball {
+        width: 28px;
+        height: 28px;
+        font-size: 17px;
+    }
+
+    .runs {
+        font-size: 32px;
+        margin-top: 25px;
+    }
+
+    .controls {
+        bottom: 9%;
+        gap: 35px;
+    }
+
+    .control-btn {
+        width: 72px;
+        height: 76px;
+        font-size: 48px;
+        border-radius: 22px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .scoreboard {
+        width: 96%;
+        gap: 3%;
+    }
+
+    .team {
+        height: 220px;
+    }
+
+    .team-name {
+        font-size: 40px;
+    }
+
+    .ball {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+
+    .runs {
+        font-size: 27px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <div class="stadium"></div>
+        <div class="ground"></div>
+        <div class="pitch"></div>
+
+        <div class="logo">
+            <span class="logo-icon">🏏</span>
+            <span>SUPER<br>OVER</span>
+        </div>
+
+        <div class="scoreboard">
+
+            <div class="team india">
+
+                <div class="team-name">IND</div>
+
+                <div class="balls">
+                    <div class="ball">4</div>
+                    <div class="ball">3</div>
+                    <div class="ball">2</div>
+                    <div class="ball">6</div>
+                    <div class="ball">6</div>
+                    <div class="ball">6</div>
+                </div>
+
+                <div class="runs">27/0</div>
+
+            </div>
+
+            <div class="team pakistan">
+
+                <div class="team-name">PAK</div>
+
+                <div class="balls">
+                    <div class="ball">2</div>
+                    <div class="ball">4</div>
+                    <div class="ball">0</div>
+                    <div class="ball">3</div>
+                    <div class="ball">1</div>
+                    <div class="ball">4</div>
+                </div>
+
+                <div class="runs">14/0</div>
+
+            </div>
+
+        </div>
+
+        <div class="controls">
+
+            <div class="control-btn bat-btn">🏏</div>
+
+            <div class="control-btn reset-btn">↶</div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

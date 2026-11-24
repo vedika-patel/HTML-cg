@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Wars</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    font-family: "Times New Roman", serif;
+}
+
+.main-container {
+    width: calc(100% - 94px);
+    min-height: calc(100vh - 47px);
+    background: white;
+    margin: 47px auto 0;
+    padding-top: 6px;
+}
+
+.game-header {
+    width: 890px;
+    max-width: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.team {
+    display: flex;
+    gap: 17px;
+}
+
+.card {
+    width: 135px;
+    height: 230px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 17px;
+    text-align: center;
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 18px;
+    margin-top: 3px;
+    color: black;
+}
+
+.card h1 {
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 1;
+    margin-top: 8px;
+}
+
+.score {
+    font-size: 48px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: black;
+
+    margin-top: 3px;
+}
+
+.right-team {
+    display: flex;
+    gap: 17px;
+}
+
+@media (max-width: 950px) {
+
+    .main-container {
+        width: calc(100% - 30px);
+        padding: 20px 10px;
+        min-height: calc(100vh - 15px);
+        margin-top: 15px;
+    }
+
+    .game-header {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .score {
+        order: -1;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .team {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .card {
+        width: 115px;
+        height: 210px;
+    }
+
+    .card img {
+        width: 85px;
+        height: 90px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .card h1 {
+        font-size: 38px;
+    }
+
+    .team {
+        gap: 8px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="game-header">
+
+            <div class="team left-team">
+
+                <div class="card">
+                    <img src="super-1.png" alt="Spiderman">
+                    <p>Spiderman</p>
+                    <h1>12</h1>
+                </div>
+
+                <div class="card">
+                    <img src="super-2.png" alt="Wonder Women">
+                    <p>Wonder<br>Women</p>
+                    <h1>30</h1>
+                </div>
+
+            </div>
+
+            <div class="score">
+                5 - 0
+            </div>
+
+            <div class="team right-team">
+
+                <div class="card">
+                    <img src="super-3.png" alt="Captain America">
+                    <p>Captain<br>America</p>
+                    <h1>50</h1>
+                </div>
+
+                <div class="card">
+                    <img src="super-4.png" alt="Gem Woman">
+                    <p>Gem Woman</p>
+                    <h1>12</h1>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

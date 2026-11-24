@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Home Page</title>
+  <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #141414;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navigation Bar */
+.navbar {
+    height: 60px;
+    width: 100%;
+    padding: 0 4.5%;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: absolute;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.7),
+        transparent
+    );
+}
+
+.logo {
+    color: #e50914;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+nav a:first-child {
+    color: white;
+    font-weight: bold;
+}
+
+.nav-icons {
+    margin-left: auto;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 19px;
+}
+
+/* Hero Section */
+.hero {
+    height: 540px;
+    width: 100%;
+    position: relative;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(0,0,0,0.5),
+            transparent 80%
+        ),
+        linear-gradient(
+            to top,
+            #141414,
+            transparent 40%
+        ),
+        url("assets/hero.jpg");
+
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: absolute;
+    top: 285px;
+    left: 4.5%;
+}
+
+.show-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.show-label b {
+    color: #e50914;
+    font-size: 25px;
+}
+
+.hero h1 {
+    font-size: 105px;
+    margin: 5px 0 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* Buttons */
+button {
+    border: none;
+    padding: 10px 17px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.play {
+    background: white;
+    color: black;
+}
+
+.info {
+    background: rgba(109,109,110,0.8);
+    color: white;
+    margin-left: 8px;
+}
+
+/* Movie Container */
+.container {
+    padding: 0 4.5%;
+}
+
+.movie-section {
+    margin: 10px 0 42px;
+}
+
+.movie-section h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Movie Images */
+.movie-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.movie-row img {
+    width: 100%;
+    aspect-ratio: 1.78;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.movie-row img:hover {
+    transform: scale(1.06);
+}
+
+/* Top 10 Section */
+.top-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.rank {
+    height: 140px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.rank span {
+    font-size: 170px;
+    font-weight: 900;
+    color: #141414;
+    -webkit-text-stroke: 2px #555;
+    line-height: 1;
+}
+
+.rank img {
+    height: 100%;
+    width: 48%;
+    object-fit: cover;
+    position: absolute;
+    left: 45%;
+    border-radius: 4px;
+}
+
+/* Footer */
+footer {
+    max-width: 810px;
+    margin: 50px auto 30px;
+    padding: 0 15px;
+    color: #777;
+    font-size: 11px;
+}
+
+.social {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.footer-links div {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-links a {
+    color: #777;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.service {
+    background: transparent;
+    border: 1px solid #777;
+    color: #777;
+    margin-top: 25px;
+}
+
+.copyright {
+    margin-top: 18px;
+    font-size: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+
+    .navbar {
+        gap: 12px;
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    nav a:nth-last-child(-n+2) {
+        display: none;
+    }
+
+    .nav-icons {
+        gap: 8px;
+        font-size: 15px;
+    }
+
+    .hero {
+        height: 430px;
+        background-position: 55% center;
+    }
+
+    .hero-content {
+        top: 245px;
+        left: 4%;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+    }
+
+    .container {
+        padding: 0 4%;
+    }
+
+    .movie-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .movie-row img:nth-child(n+3) {
+        display: none;
+    }
+
+    .top-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .rank {
+        height: 110px;
+    }
+
+    .rank:nth-child(n+4) {
+        display: none;
+    }
+
+    .rank span {
+        font-size: 110px;
+    }
+
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 22px;
+    }
+}
+
+  </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <h2 class="logo">NETFLIX</h2>
+
+        <nav>
+            <a href="#">Start</a>
+            <a href="#">Shows</a>
+            <a href="#">Movies</a>
+            <a href="#">New</a>
+            <a href="#">My List</a>
+        </nav>
+
+        <div class="nav-icons">
+            <span>⌕</span>
+            <span>♙</span>
+            <span>🔔</span>
+            <span>🟥</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="show-label"><b>N</b> SHOW</p>
+
+            <h1>MAID</h1>
+
+            <button class="play">▶ Play</button>
+            <button class="info">ⓘ More info</button>
+        </div>
+    </section>
+
+    <!-- Movie Sections -->
+    <main class="container">
+
+        <section class="movie-section">
+            <h3>See again ›</h3>
+            <div class="movie-row">
+                <img src="assets/again-1.jpg" alt="You">
+                <img src="assets/again-2.jpg" alt="Snowpiercer">
+                <img src="assets/again-3.jpg" alt="Universe">
+                <img src="assets/again-4.jpg" alt="Last Kingdom">
+                <img src="assets/again-5.jpg" alt="Money Heist">
+            </div>
+        </section>
+
+        <section class="movie-section">
+            <h3>Top 10 in your country ›</h3>
+            <div class="top-row">
+                <div class="rank">
+                    <span>1</span>
+                    <img src="assets/top10-1.jpg" alt="Red Notice">
+                </div>
+                <div class="rank">
+                    <span>2</span>
+                    <img src="assets/top10-2.jpg" alt="Jason Bourne">
+                </div>
+                <div class="rank">
+                    <span>3</span>
+                    <img src="assets/top10-3.jpg" alt="Squid Game">
+                </div>
+                <div class="rank">
+                    <span>4</span>
+                    <img src="assets/top10-4.jpg" alt="Central Intelligence">
+                </div>
+                <div class="rank">
+                    <span>5</span>
+                    <img src="assets/top10-5.jpg" alt="Hellbound">
+                </div>
+            </div>
+        </section>
+
+        <section class="movie-section">
+            <h3>Trending now ›</h3>
+            <div class="movie-row">
+                <img src="assets/trending-1.jpg" alt="Explained">
+                <img src="assets/trending-2.jpg" alt="Into the Night">
+                <img src="assets/trending-3.jpg" alt="Locke and Key">
+                <img src="assets/trending-4.jpg" alt="Queen's Gambit">
+                <img src="assets/trending-5.jpg" alt="The Crown">
+            </div>
+        </section>
+
+        <section class="movie-section">
+            <h3>Sci-fi shows ›</h3>
+            <div class="movie-row">
+                <img src="assets/scifi-1.jpg" alt="Altered Carbon">
+                <img src="assets/scifi-2.jpg" alt="Another Life">
+                <img src="assets/scifi-3.jpg" alt="Umbrella Academy">
+                <img src="assets/scifi-4.jpg" alt="Sense8">
+                <img src="assets/scifi-5.jpg" alt="The Rain">
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social">
+            ▣ &nbsp; ◎ &nbsp; ♥ &nbsp; ▶
+        </div>
+
+        <div class="footer-links">
+            <div>
+                <a href="#">Audio and Subtitles</a>
+                <a href="#">Media Center</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div>
+                <a href="#">Audio Description</a>
+                <a href="#">Investor Relations</a>
+                <a href="#">Legal Notices</a>
+            </div>
+
+            <div>
+                <a href="#">Help Center</a>
+                <a href="#">Jobs</a>
+                <a href="#">Cookie Preferences</a>
+            </div>
+
+            <div>
+                <a href="#">Gift Cards</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Corporate Information</a>
+            </div>
+        </div>
+
+        <button class="service">Service Code</button>
+
+        <p class="copyright">
+            © 1997-2026 Netflix, Inc.
+        </p>
+    </footer>
+
+</body>
+</html>
