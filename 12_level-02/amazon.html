@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon.in Clone</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #d6e4e8;
+}
+
+/* Header */
+
+.top-header {
+    height: 62px;
+    background: #131921;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 5px 15px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo span {
+    font-size: 16px;
+}
+
+.address, .account, .orders {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+}
+
+small {
+    color: #ccc;
+    font-size: 12px;
+}
+
+.search {
+    display: flex;
+    height: 44px;
+    flex: 1;
+    max-width: 900px;
+}
+
+.search select {
+    width: 55px;
+    border: none;
+    padding: 8px;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.search button {
+    width: 55px;
+    border: none;
+    background: #febd69;
+    font-size: 20px;
+}
+
+.country, .cart {
+    white-space: nowrap;
+}
+
+/* Navigation */
+
+nav {
+    height: 44px;
+    background: #232f3e;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    padding: 0 15px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+nav span {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Banner */
+
+main {
+    margin: 0 12px;
+}
+
+.banner {
+    height: 315px;
+    background: linear-gradient(110deg, #285566, #5795a6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    color: white;
+}
+
+.banner-text h1 {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.banner-text h2 {
+    font-size: 25px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.banner-text p {
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+.banner-image img {
+    width: 320px;
+    height: 240px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+/* Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 0 24px;
+    margin-top: -2px;
+}
+
+.card {
+    background: #fffafa;
+    padding: 24px;
+    min-width: 0;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 15px;
+}
+
+.product-grid img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+}
+
+.product-grid p {
+    font-size: 14px;
+    color: #555;
+    margin-top: 4px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 35px;
+    color: #007185;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.big-product img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+/* Right Column */
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.signin {
+    background: #fffafa;
+    padding: 24px;
+}
+
+.signin h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.signin button {
+    width: 100%;
+    padding: 13px;
+    background: #ffd814;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.laptop {
+    background: linear-gradient(120deg, #75e5bb, #e0f5a5);
+    text-align: center;
+    margin: 0 35px;
+    padding: 25px 10px;
+}
+
+.laptop h2 {
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.laptop img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin-top: 15px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .top-header {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .banner {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+
+    .banner {
+        height: auto;
+        padding: 30px 15px;
+        gap: 10px;
+    }
+
+    .banner-text h1 {
+        font-size: 22px;
+    }
+
+    .banner-text h2 {
+        font-size: 17px;
+    }
+
+    .banner-image img {
+        width: 130px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="top-header">
+            <div class="logo">amazon<span>.in</span></div>
+
+            <div class="address">
+                <small>Hello</small>
+                <b>📍 Select your address</b>
+            </div>
+
+            <div class="search">
+                <select>
+                    <option>All</option>
+                    <option>Electronics</option>
+                    <option>Books</option>
+                </select>
+                <input type="text" placeholder="Search Amazon.in">
+                <button>🔍</button>
+            </div>
+
+            <div class="country">🇮🇳 ▼</div>
+
+            <div class="account">
+                <small>Hello, Sign in</small>
+                <b>Account & Lists</b>
+            </div>
+
+            <div class="orders">
+                <small>Returns</small>
+                <b>& Orders</b>
+            </div>
+
+            <div class="cart">🛒 Cart</div>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <span>☰ All</span>
+            <span>Best Sellers</span>
+            <span>Mobiles</span>
+            <span>Customer Service</span>
+            <span>Today's Deals</span>
+            <span>Fashion</span>
+            <span>Electronics</span>
+            <span>Books</span>
+            <span>Prime ▼</span>
+            <span>New Releases</span>
+            <span>Home & Kitchen</span>
+            <span>Amazon Pay</span>
+        </nav>
+    </header>
+
+    <!-- Main Banner -->
+    <main>
+        <section class="banner">
+            <div class="banner-text">
+                <h1>Under ₹1,999</h1>
+                <h2>Top rated Electronics<br>
+                & accessories</h2>
+                <p>Extra up to 10% off via coupons</p>
+                <p>💳 PAY ON DELIVERY　 │　📦 EASY RETURNS</p>
+            </div>
+
+            <div class="banner-image">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                alt="Smart watch">
+            </div>
+        </section>
+
+        <!-- Product Cards -->
+        <section class="cards">
+
+            <div class="card">
+                <h2>Upgrade your home | Amazon Brands & more</h2>
+
+                <div class="product-grid">
+                    <div>
+                        <img src="/image.html/image 17.png">
+                        <p>Smart LED TVs</p>
+                    </div>
+
+                    <div>
+                        <img src="/image.html/image 18.png">
+                        <p>Appliances</p>
+                    </div>
+
+                    <div>
+                        <img src="/image.html/image 20.png">
+                        <p>Furniture</p>
+                    </div>
+
+                    <div>
+                        <img src="/image.html/image 19.png">
+                        <p>Kitchen products</p>
+                    </div>
+                </div>
+                <a href="#">Shop now</a>
+            </div>
+
+            <div class="card">
+                <h2>Revamp your home in style</h2>
+
+                <div class="product-grid">
+                    <div>
+                        <img src="/image.html/image 25.png">
+                        <p>Bedsheets, curtains & more</p>
+                    </div>
+
+                    <div>
+                        <img src="/image.html/image 24.png">
+                        <p>Home decoration</p>
+                    </div>
+
+                    <div>
+                        <img src="/image.html/image 22.png">
+                        <p>Home storage</p>
+                    </div>
+
+                    <div>
+                        <img src="/image.html/image 21.png">
+                        <p>Lighting solutions</p>
+                    </div>
+                </div>
+                <a href="#">Explore all</a>
+            </div>
+
+            <div class="card">
+                <h2>Up to 70% off | Clearance store</h2>
+
+                <div class="big-product">
+                    <img src="/image.html/image 26.png">
+                </div>
+                <a href="#">See more</a>
+            </div>
+
+            <div class="right-column">
+                <div class="signin">
+                    <h2>Sign in for your best experience</h2>
+                    <button>Sign in securely</button>
+                </div>
+
+                <div class="laptop">
+                    <h2>LAPTOPS<br>FROM TOP BRANDS</h2>
+                    <img src="/image.html/image 28.png">
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>
