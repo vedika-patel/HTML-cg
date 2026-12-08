@@ -28,18 +28,24 @@ btn2.addEventListener("click",function(){
 //Q-4
         let input = document.getElementById("message");
         let count = document.getElementById("count");
-
         input.addEventListener("input", function() {
-
             let length = input.value.length;
-
             count.innerHTML = "Characters: " + length;
-
             if (length > 40) {
                 count.style.color = "red";
             } 
             else {
                 count.style.color = "black";
             }
-
         });
+ //Q-5
+  let form = document.querySelector("#myForm");
+        let nameInput = document.querySelector("#name");
+        let message = document.querySelector("#message");
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            let username = nameInput.value;
+            message.innerHTML = "Thank you, " + username + "! Your form submitted successfully.";
+            nameInput.value = "";
+        });  
+//Q-6
