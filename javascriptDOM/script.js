@@ -1,8 +1,9 @@
 // q-1
 const button=document.getElementById("btn");
+const p=document.getElementById("prg");
 
 button.addEventListener("click",function(){
-    btn.innerHTML="hello word!"
+    p.innerHTML="hello word!"
 })
 //Q-2
 const btn1=document.getElementById("btn1");
@@ -13,18 +14,22 @@ btn1.addEventListener("click",function(){
     head.style.fontSize="50px";
 });
 //Q-3
-const box=document.getElementById("box");
-const btn2=document.getElementById("btn2");
-const prg=document.getElementById("prg");
-const prg1=document.getElementById("prg1");
-btn2.addEventListener("click",function(){
-    box.style.height="300px";
-    box.style.width="300px";
-    box.style.border="2px solid black";
-    box.style.backgroundColor="pink";
-    prg.textContent="dsdsgdgnegnewfdsdsbvdskjbkjgkjrg";
-    prg1.textContent="hello word this word is very big";
-});
+        // ASSIGNMENT 3
+        let box = document.getElementById("box");
+        let btn3 = document.getElementById("btn3");
+        let flag = true;
+        btn3.addEventListener("click", function() {
+            if(flag) {
+                box.innerHTML = "The text has changed!";
+                box.style.backgroundColor = "lightgreen";
+                flag = false;
+            }
+            else {
+                box.innerHTML = "This is the first text.";
+                box.style.backgroundColor = "lightblue";
+                flag = true;
+            }
+        });
 //Q-4
         let input = document.getElementById("message");
         let count = document.getElementById("count");
@@ -49,3 +54,58 @@ btn2.addEventListener("click",function(){
             nameInput.value = "";
         });  
 //Q-6
+let box1=document.getElementById("box1");
+document.addEventListener("keydown",function(event){
+    if(event.code === "Space"){
+      box1.style.backgroundColor="pink";
+    }
+})
+//Q-7
+let number = document.getElementById("number");
+        let value = 0;
+        function updateCounter() {
+            number.innerHTML = value;
+
+            if(value > 0) {
+                number.style.color = "green";
+            }
+            else if(value < 0) {
+                number.style.color = "red";
+            }
+            else {
+                number.style.color = "black";
+            }
+
+        }
+        document.getElementById("increase").addEventListener("click", function() {
+            value++;
+            updateCounter();
+        });
+
+        document.getElementById("decrease").addEventListener("click", function() {
+            value--;
+            updateCounter();
+        });
+
+        document.getElementById("reset").addEventListener("click", function() {
+            value = 0;
+            updateCounter();
+        });
+        //Q-8
+        let modeBtn = document.getElementById("modeBtn");
+        let dark = false;
+        modeBtn.addEventListener("click", function() {
+            if(dark == false) {
+                document.body.style.backgroundColor = "black";
+                document.body.style.color = "white";
+                modeBtn.innerHTML = "Light Mode";
+                dark = true;
+            }
+            else {
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+                modeBtn.innerHTML = "Dark Mode";
+                dark = false;
+            }
+        });
+
