@@ -107,5 +107,133 @@ let number = document.getElementById("number");
                 modeBtn.innerHTML = "Dark Mode";
                 dark = false;
             }
+        });  
+        //Q-9
+          let quotes = [
+            {
+                text: "Believe in yourself.",
+                author: "Unknown"
+            },
+            {
+                text: "Never give up.",
+                author: "Winston Churchill"
+            },
+            {
+                text: "Dream big and work hard.",
+                author: "Unknown"
+            },
+            {
+                text: "Learning never stops.",
+                author: "Unknown"
+            }
+        ];
+         let quote = document.getElementById("quote");
+        let author = document.getElementById("author");
+        document.getElementById("quoteBtn").addEventListener("click", function() {
+            let random = Math.floor(Math.random() * quotes.length);
+            quote.innerHTML=quotes[random].text;
+            author.innerHTML="- "+quotes[random].author;
         });
+//Q-10
+        let taskInput = document.getElementById("taskInput");
+        let addTask = document.getElementById("addTask");
+        let taskList = document.getElementById("taskList");
 
+        addTask.addEventListener("click", function() {
+
+            if(taskInput.value.trim() == "") {
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            li.innerHTML = taskInput.value;
+
+            let deleteBtn = document.createElement("button");
+
+            deleteBtn.innerHTML = "Delete";
+
+            deleteBtn.addEventListener("click", function() {
+                li.remove();
+            });
+
+            li.appendChild(deleteBtn);
+
+            taskList.appendChild(li);
+
+            taskInput.value = "";
+
+        });
+//Q-11
+let parg=document.getElementById("parg");
+let btn4=document.getElementById("btn4");
+btn4.addEventListener("click",function(){
+     parg.innerHTML="Hello gys how are you?"
+     btn4.textContent= "Button was clicked!"
+});
+//Q-12
+let heading=document.getElementById("heading");
+let btn5=document.getElementById("btn5");
+btn5.addEventListener("click",function(){
+    heading.textContent="New Title"
+});
+//Q-13
+let div=document.getElementById("div");
+let btn6=document.getElementById("btn6");
+btn6.addEventListener("click",function(){
+    div.style.border="2px solid black"
+    div.style.color="blue"
+    div.style.height="100px";
+    div.style.width="100px";
+    div.textContent="textin side the div"
+});
+//Q-14
+let prg1=document.getElementById("prg1");
+let prg2=document.getElementById("prg2");
+let btn7=document.getElementById("btn7");
+btn7.addEventListener("click",function(){
+    prg1.textContent="Typical structure: Often starts with a topic sentence stating the main idea, followed by supporting details or examples, and sometimes a concluding or transition sentence."
+});
+//Q-15
+const statusMessage = document.getElementById("statusMessage");
+const completeBtn = document.getElementById("completeBtn");
+    completeBtn.addEventListener("click", () => {
+      statusMessage.textContent = "Process completed";
+    });
+//Q-16
+    const head1=document.getElementById("head1");
+    const btn8=document.getElementById("btn8");
+    btn8.addEventListener("click",function(){
+        head1.style.color="purple";
+        head1.style.fontSize="28px";
+        head1.style.backgroundColor="light yellow";
+    });
+//Q-17
+let div1=document.getElementById("div1");
+let btn9=document.getElementById("btn9");
+btn9.addEventListener("click",function(){
+    div1.style.border="3px  solid  green";
+    div1.style.padding="10px";
+});
+//Q-18
+let prg3=document.getElementById("prg3");
+let btn10=document.getElementById("btn10");
+btn10.addEventListener("click",function(){
+    prg3.style.color="dark blue";
+    prg3.style.fontSize="50px";
+    prg3.style.fontFamily="bold"
+});
+//Q-19
+const card = document.getElementById("card");
+    const styleCardBtn = document.getElementById("styleCardBtn");
+    styleCardBtn.addEventListener("click",function(){
+      card.style.boxShadow = "0 8px 20px rgba(0, 0, 0, 0.18)";
+      card.style.backgroundColor = "lightgray";
+    });
+//Q-20
+let btn11=document.getElementById("btn11");
+btn11.addEventListener("click",function(){
+    document.body.style.backgroundColor="#ffd1dc"
+});
+
+    
