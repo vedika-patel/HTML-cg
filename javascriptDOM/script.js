@@ -235,5 +235,36 @@ let btn11=document.getElementById("btn11");
 btn11.addEventListener("click",function(){
     document.body.style.backgroundColor="#ffd1dc"
 });
+//Q-21
+let btn12=document.getElementById("btn12");
+let div2=document.getElementById("div2");
+btn12.addEventListener("click",function(){
+    div2.textContent="Locked and Unlocked"
+});
+//Q-22
+const btn = document.getElementById("toggleBtn");
+    btn.addEventListener("click", function () {
+      if (btn.innerHTML === "Show") {
+        btn.innerHTML = "Hide";
+        btn.style.backgroundColor = "#dc3545"; // Red
+      } else {
+        btn.innerHTML = "Show";
+        btn.style.backgroundColor = "#28a745"; // Green
+      }
+    });
+//Q-23
+let div13=document.getElementById("div13");
+let btn14=document.getElementById("btn14");
+btn14.addEventListener("click",function(){
+    if(btn14.innerHTML==="success"){
+        btn14.innerHTML="error"
+        div13.textContent="excellent"
+        div13.style.backgroundColor="green";
+    }else{
+        btn14.innerHTML="success"
+        div13.textContent="error"
+        div13.style.backgroundColor="red";
+    }
+});   
 
     
