@@ -266,5 +266,17 @@ btn14.addEventListener("click",function(){
         div13.style.backgroundColor="red";
     }
 });   
-
+//Q-24
+const ind=document.getElementById("statusIndicator");
+let isOnline=true;
+ind.addEventListener("click",function(){
+    isOnline!=isOnline;
+    if (isOnline) {
+        ind.textContent = "Online";
+        ind.style.backgroundColor = "green";
+      } else {
+        ind.textContent = "Offline";
+        ind.style.backgroundColor = "gray";
+      }
+});
     
